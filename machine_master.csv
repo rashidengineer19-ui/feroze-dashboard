@@ -1,0 +1,71 @@
+﻿machine_id,serial_no,unit,section,machine_name,has_rpm_speed,correction_factor
+U01-001,1,Unit 01,Blow Room,UNIFLOC A-11,false,0.5
+U01-002,2,Unit 01,Blow Room,UNICLEAN B11,false,0.5
+U01-003,3,Unit 01,Blow Room,WASTE OPNR B-2/5,false,0.5
+U01-004,4,Unit 01,Blow Room,UNIMIX B-76,false,0.5
+U01-005,5,Unit 01,Blow Room,UNICLEAN B-17,false,0.5
+U01-006,6,Unit 01,Blow Room,UNI STORE A-79,false,0.5
+U01-007,7,Unit 01,Blow Room,USTER JOSSI,false,0.5
+U01-008,8,Unit 01,Blow Room,CONDENSR A-21,false,0.5
+U01-009,9,Unit 01,Blow Room,FILTER Blow room,false,0.5
+U01-010,10,Unit 01,Carding,Card C-70 # 1,true,0.01
+U01-011,11,Unit 01,Carding,Card C-70 # 2,true,0.5
+U01-012,12,Unit 01,Carding,Card C-70 # 3,true,0.5
+U01-013,13,Unit 01,Carding,Card C-70 # 4,true,0.5
+U01-014,14,Unit 01,Carding,Card C-60 # 5,true,0.5
+U01-015,15,Unit 01,Carding,Card C-60 # 6,true,0.5
+U01-016,16,Unit 01,Carding,Card C-60 # 7,true,0.5
+U01-017,17,Unit 01,Carding,Card C-60 # 8,true,0.5
+U01-018,18,Unit 01,Carding,Card C-60 # 9,true,0.5
+U01-019,19,Unit 01,Carding,Filter Card,false,0.5
+U01-020,20,Unit 01,Drawing,Drawing Finisher RSB-D35 # 1,true,0.5
+U01-021,21,Unit 01,Drawing,Drawing Finisher RSB-D35 # 2,true,0.5
+U01-022,22,Unit 01,Drawing,Drawing Finisher RSB-D35 # 3,true,0.5
+U01-023,23,Unit 01,Drawing,Drawing Finisher RSB-D35 # 4,true,0.5
+U01-024,24,Unit 01,Drawing,Drawing Finisher RSB-D22 # 5,true,0.5
+U01-025,25,Unit 01,Drawing,Drawing Finisher RSB-D24 # 6,true,0.5
+U01-026,26,Unit 01,Drawing,Drawing Breaker SB-D15 # 1,true,0.5
+U01-027,27,Unit 01,Drawing,Drawing Breaker SB-D15 # 2,true,0.5
+U01-028,28,Unit 01,Drawing,Drawing Breaker SB-D22 # 3,true,0.5
+U01-029,29,Unit 01,Drawing,Drawing Breaker SB-D22 # 4,true,0.5
+U01-030,30,Unit 01,Drawing,Drawing Breaker SB-20 # 5,true,0.5
+U01-031,31,Unit 01,Combing,Unilap E-32 # 1,true,0.5
+U01-032,32,Unit 01,Combing,Comber E-80 # 1,true,0.5
+U01-033,33,Unit 01,Combing,Comber E-80 # 2,true,0.5
+U01-034,34,Unit 01,Combing,Comber E-80 # 3,true,0.5
+U01-035,35,Unit 01,Combing,Comber E-80 # 4,true,0.5
+U01-036,36,Unit 01,Combing,Filter Comber,false,0.5
+U01-037,37,Unit 01,Simplex,Simplex F-15 # 1,true,0.5
+U01-038,38,Unit 01,Simplex,Simplex F-15 # 2,true,0.5
+U01-039,39,Unit 01,Simplex,Simplex F-15 # 3,true,0.5
+U01-040,40,Unit 01,Simplex,Simplex F-15 # 4,true,0.5
+U01-041,41,Unit 01,Simplex,Simplex F-15 # 5,true,0.5
+U01-042,42,Unit 01,Simplex,Simplex F-15 # 6,true,0.5
+U01-043,43,Unit 01,Ring,Ring Frame K-45 # 1,true,0.5
+U01-044,44,Unit 01,Ring,Ring Frame K-45 # 2,true,0.5
+U01-045,45,Unit 01,Ring,Ring Frame K-45 # 3,true,0.5
+U01-046,46,Unit 01,Ring,Ring Frame K-45 # 4,true,0.5
+U01-047,47,Unit 01,Ring,Ring Frame K-45 # 5,true,0.5
+U01-048,48,Unit 01,Ring,Ring Frame K-45 # 6,true,0.5
+U01-049,49,Unit 01,Ring,Ring Frame G-33 # 7,true,0.5
+U01-050,50,Unit 01,Ring,Ring Frame G-33 # 8,true,0.5
+U01-051,51,Unit 01,Ring,Ring Frame G-33 # 9,true,0.5
+U01-052,52,Unit 01,Ring,Ring Frame G-33 # 10,true,0.5
+U01-053,53,Unit 01,Ring,Ring Frame G-33 # 11,true,0.5
+U01-054,54,Unit 01,Ring,Ring Frame G-33 # 12,true,0.5
+U01-055,55,Unit 01,Ring,Ring Frame G-33 # 13,true,0.5
+U01-056,56,Unit 01,Ring,Ring Frame G-33 # 14,true,0.5
+U01-057,57,Unit 01,Cone Winding,Autocone 21-C # 1,false,0.5
+U01-058,58,Unit 01,Cone Winding,Autocone 21-C # 2,false,0.5
+U01-059,59,Unit 01,Cone Winding,Autocone 21-C # 3,false,0.5
+U01-060,60,Unit 01,Cone Winding,Autocone 21-C # 4,false,0.5
+U01-061,61,Unit 01,Cone Winding,Autocone 21-C # 5,false,0.5
+U01-062,62,Unit 01,Cone Winding,Autocone 21-C # 6,false,0.5
+U01-063,63,Unit 01,Cone Winding,Autocone 21-C # 7,false,0.5
+U01-064,64,Unit 01,Cone Winding,Autocone 21-C # 8,false,0.5
+U03-001,1,Unit 03,Ring Multi,Ring Frame G-33 # 1,true,0.5
+U03-002,2,Unit 03,Ring Multi,Ring Frame G-33 # 2,true,0.5
+U03-003,3,Unit 03,Ring Multi,Ring Frame G-33 # 3,true,0.5
+U03-004,4,Unit 03,Ring Multi,Ring Frame G-33 # 4,true,0.5
+U03-005,5,Unit 03,Ring Multi,Ring Frame G-33 # 5,true,0.5
+U03-006,6,Unit 03,Ring Multi,Ring Frame G-33 # 6,true,0.5

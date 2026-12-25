@@ -1,0 +1,291 @@
+Date,Time,Machine_ID,Machine_Name,Machine,Temperature_C,Vibration_mm_s,RPM,Status,Alarm
+2026-12-04,01:33:50,RF-001,Ring Frame K45,RF-001 - Ring Frame K45,49.9,4.34,,Running,Normal
+2026-12-04,01:33:50,RF-002,Ring Frame K45,RF-002 - Ring Frame K45,37.4,3.97,,Running,Normal
+2026-12-04,01:33:50,RF-003,Ring Frame K45,RF-003 - Ring Frame K45,42.3,1.62,,Running,Normal
+2026-12-04,01:33:50,RF-004,Ring Frame K45,RF-004 - Ring Frame K45,49.6,1.96,,Running,Normal
+2026-12-04,01:33:50,RF-005,Ring Frame K45,RF-005 - Ring Frame K45,59.0,4.06,,Running,Normal
+2026-12-04,01:33:50,RF-006,Ring Frame K45,RF-006 - Ring Frame K45,43.8,3.18,,Running,Normal
+2026-12-04,01:33:50,RF-007,Ring Frame G33,RF-007 - Ring Frame G33,82.8,2.78,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,RF-008,Ring Frame G34,RF-008 - Ring Frame G34,67.8,2.24,,Running,Normal
+2026-12-04,01:33:50,RF-009,Ring Frame G35,RF-009 - Ring Frame G35,65.3,2.74,,Running,Normal
+2026-12-04,01:33:50,RF-010,Ring Frame G36,RF-010 - Ring Frame G36,71.4,4.93,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:50,RF-011,Ring Frame G37,RF-011 - Ring Frame G37,62.3,1.76,,Running,Normal
+2026-12-04,01:33:50,RF-012,Ring Frame G38,RF-012 - Ring Frame G38,40.4,4.57,,Running,HIGH VIBRATION
+2026-12-04,01:33:50,RF-013,Ring Frame G39,RF-013 - Ring Frame G39,69.2,4.63,,Running,HIGH VIBRATION
+2026-12-04,01:33:50,RF-014,Ring Frame G40,RF-014 - Ring Frame G40,52.9,4.99,,Running,HIGH VIBRATION
+2026-12-04,01:33:50,CW-001,Cone winding 21C,CW-001 - Cone winding 21C,39.1,1.18,,Running,Normal
+2026-12-04,01:33:50,CW-002,Cone winding 21C,CW-002 - Cone winding 21C,50.3,2.95,,Running,Normal
+2026-12-04,01:33:50,CW-003,Cone winding 21C,CW-003 - Cone winding 21C,77.5,3.72,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,CW-004,Cone winding 21C,CW-004 - Cone winding 21C,71.7,3.15,,Stopped,HIGH TEMPERATURE
+2026-12-04,01:33:50,CW-005,Cone winding 21C,CW-005 - Cone winding 21C,44.1,2.23,,Running,Normal
+2026-12-04,01:33:50,CW-006,Cone winding 21C,CW-006 - Cone winding 21C,75.6,2.52,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,CW-007,Cone winding 21C,CW-007 - Cone winding 21C,59.6,2.69,,Running,Normal
+2026-12-04,01:33:50,CW-008,Cone winding 21C,CW-008 - Cone winding 21C,37.9,4.09,,Running,Normal
+2026-12-04,01:33:50,CD-01,Carding C-60,CD-01 - Carding C-60,37.6,3.7,,Running,Normal
+2026-12-04,01:33:50,CD-02,Carding C-60,CD-02 - Carding C-60,77.3,1.37,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,CD-03,Carding C-60,CD-03 - Carding C-60,63.7,4.34,,Running,Normal
+2026-12-04,01:33:50,CD-04,Carding C-60,CD-04 - Carding C-60,83.0,3.97,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,CD-05,Carding C-60,CD-05 - Carding C-60,35.1,3.88,,Running,Normal
+2026-12-04,01:33:50,CD-06,Carding C-60,CD-06 - Carding C-60,52.8,3.34,,Running,Normal
+2026-12-04,01:33:50,CD-07,Carding C-60,CD-07 - Carding C-60,64.3,4.55,,Running,HIGH VIBRATION
+2026-12-04,01:33:50,CD-08,Carding C-60,CD-08 - Carding C-60,83.3,2.33,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,CD-09,Carding C-60,CD-09 - Carding C-60,60.3,4.55,,Running,HIGH VIBRATION
+2026-12-04,01:33:50,CD-10,Carding C-60,CD-10 - Carding C-60,36.7,1.23,,Running,Normal
+2026-12-04,01:33:50,CD-11,Carding C-60,CD-11 - Carding C-60,68.3,2.35,,Running,Normal
+2026-12-04,01:33:50,CD-12,Carding C-60,CD-12 - Carding C-60,57.2,2.53,,Running,Normal
+2026-12-04,01:33:50,DR-01,Draw Frame,DR-01 - Draw Frame,48.0,4.68,,Running,HIGH VIBRATION
+2026-12-04,01:33:50,DR-02,Draw Frame,DR-02 - Draw Frame,43.2,1.68,,Running,Normal
+2026-12-04,01:33:50,DR-03,Draw Frame,DR-03 - Draw Frame,81.2,2.29,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,DR-04,Draw Frame,DR-04 - Draw Frame,55.8,3.84,,Running,Normal
+2026-12-04,01:33:50,DR-05,Draw Frame,DR-05 - Draw Frame,63.7,4.34,,Running,Normal
+2026-12-04,01:33:50,DR-06,Draw Frame,DR-06 - Draw Frame,45.5,2.49,,Running,Normal
+2026-12-04,01:33:50,DR-07,Draw Frame,DR-07 - Draw Frame,47.2,4.1,,Running,Normal
+2026-12-04,01:33:50,DR-08,Draw Frame,DR-08 - Draw Frame,52.8,4.4,,Running,Normal
+2026-12-04,01:33:50,DR-09,Draw Frame,DR-09 - Draw Frame,48.5,3.77,,Running,Normal
+2026-12-04,01:33:50,DR-10,Draw Frame,DR-10 - Draw Frame,47.8,1.27,,Running,Normal
+2026-12-04,01:33:50,SP-001,Simplex,SP-001 - Simplex,51.9,4.37,,Running,Normal
+2026-12-04,01:33:50,SP-002,Simplex,SP-002 - Simplex,72.2,4.83,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:50,SP-003,Simplex,SP-003 - Simplex,84.3,2.15,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,SP-004,Simplex,SP-004 - Simplex,51.2,1.53,,Stopped,Normal
+2026-12-04,01:33:50,SP-005,Simplex,SP-005 - Simplex,41.9,1.27,,Running,Normal
+2026-12-04,01:33:50,SP-006,Simplex,SP-006 - Simplex,56.8,1.54,,Running,Normal
+2026-12-04,01:33:50,SP-007,Simplex,SP-007 - Simplex,69.2,2.72,,Running,Normal
+2026-12-04,01:33:50,SP-008,Simplex,SP-008 - Simplex,75.5,4.24,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,BR-001,Uni Flock A-11,BR-001 - Uni Flock A-11,45.0,2.54,,Running,Normal
+2026-12-04,01:33:50,BR-002,Multi Mixture,BR-002 - Multi Mixture,47.8,2.29,,Running,Normal
+2026-12-04,01:33:50,BR-003,A-79,BR-003 - A-79,56.5,3.68,,Running,Normal
+2026-12-04,01:33:50,BR-004,B-11,BR-004 - B-11,81.6,1.38,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,BR-005,Jossi vision shield,BR-005 - Jossi vision shield,83.4,1.28,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:50,BR-006,Uni Control,BR-006 - Uni Control,54.7,3.27,,Running,Normal
+2026-12-04,01:33:52,RF-001,Ring Frame K45,RF-001 - Ring Frame K45,76.2,4.1,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,RF-002,Ring Frame K45,RF-002 - Ring Frame K45,68.7,4.14,,Running,Normal
+2026-12-04,01:33:52,RF-003,Ring Frame K45,RF-003 - Ring Frame K45,36.6,4.99,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,RF-004,Ring Frame K45,RF-004 - Ring Frame K45,49.0,1.39,,Running,Normal
+2026-12-04,01:33:52,RF-005,Ring Frame K45,RF-005 - Ring Frame K45,56.7,4.73,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,RF-006,Ring Frame K45,RF-006 - Ring Frame K45,72.4,1.23,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,RF-007,Ring Frame G33,RF-007 - Ring Frame G33,44.4,4.91,,Stopped,HIGH VIBRATION
+2026-12-04,01:33:52,RF-008,Ring Frame G34,RF-008 - Ring Frame G34,51.9,2.17,,Running,Normal
+2026-12-04,01:33:52,RF-009,Ring Frame G35,RF-009 - Ring Frame G35,73.3,3.18,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,RF-010,Ring Frame G36,RF-010 - Ring Frame G36,75.9,4.57,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:52,RF-011,Ring Frame G37,RF-011 - Ring Frame G37,38.2,4.89,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,RF-012,Ring Frame G38,RF-012 - Ring Frame G38,77.3,3.59,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,RF-013,Ring Frame G39,RF-013 - Ring Frame G39,70.3,1.67,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,RF-014,Ring Frame G40,RF-014 - Ring Frame G40,37.8,1.63,,Running,Normal
+2026-12-04,01:33:52,CW-001,Cone winding 21C,CW-001 - Cone winding 21C,42.9,1.68,,Running,Normal
+2026-12-04,01:33:52,CW-002,Cone winding 21C,CW-002 - Cone winding 21C,64.1,3.42,,Running,Normal
+2026-12-04,01:33:52,CW-003,Cone winding 21C,CW-003 - Cone winding 21C,63.2,4.74,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,CW-004,Cone winding 21C,CW-004 - Cone winding 21C,43.7,3.1,,Running,Normal
+2026-12-04,01:33:52,CW-005,Cone winding 21C,CW-005 - Cone winding 21C,42.6,3.22,,Running,Normal
+2026-12-04,01:33:52,CW-006,Cone winding 21C,CW-006 - Cone winding 21C,46.1,2.67,,Running,Normal
+2026-12-04,01:33:52,CW-007,Cone winding 21C,CW-007 - Cone winding 21C,73.1,2.25,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,CW-008,Cone winding 21C,CW-008 - Cone winding 21C,43.2,2.01,,Running,Normal
+2026-12-04,01:33:52,CD-01,Carding C-60,CD-01 - Carding C-60,40.9,2.91,,Stopped,Normal
+2026-12-04,01:33:52,CD-02,Carding C-60,CD-02 - Carding C-60,43.0,3.03,,Running,Normal
+2026-12-04,01:33:52,CD-03,Carding C-60,CD-03 - Carding C-60,40.6,4.88,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,CD-04,Carding C-60,CD-04 - Carding C-60,62.4,1.02,,Running,Normal
+2026-12-04,01:33:52,CD-05,Carding C-60,CD-05 - Carding C-60,38.5,4.52,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,CD-06,Carding C-60,CD-06 - Carding C-60,56.6,1.68,,Running,Normal
+2026-12-04,01:33:52,CD-07,Carding C-60,CD-07 - Carding C-60,50.6,3.72,,Running,Normal
+2026-12-04,01:33:52,CD-08,Carding C-60,CD-08 - Carding C-60,46.2,4.98,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,CD-09,Carding C-60,CD-09 - Carding C-60,55.9,2.39,,Running,Normal
+2026-12-04,01:33:52,CD-10,Carding C-60,CD-10 - Carding C-60,54.8,2.29,,Running,Normal
+2026-12-04,01:33:52,CD-11,Carding C-60,CD-11 - Carding C-60,43.0,3.79,,Running,Normal
+2026-12-04,01:33:52,CD-12,Carding C-60,CD-12 - Carding C-60,62.1,1.39,,Running,Normal
+2026-12-04,01:33:52,DR-01,Draw Frame,DR-01 - Draw Frame,78.9,1.46,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,DR-02,Draw Frame,DR-02 - Draw Frame,60.3,2.85,,Running,Normal
+2026-12-04,01:33:52,DR-03,Draw Frame,DR-03 - Draw Frame,81.8,4.01,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,DR-04,Draw Frame,DR-04 - Draw Frame,84.3,3.51,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,DR-05,Draw Frame,DR-05 - Draw Frame,61.5,1.3,,Running,Normal
+2026-12-04,01:33:52,DR-06,Draw Frame,DR-06 - Draw Frame,58.1,2.77,,Running,Normal
+2026-12-04,01:33:52,DR-07,Draw Frame,DR-07 - Draw Frame,39.1,4.97,,Running,HIGH VIBRATION
+2026-12-04,01:33:52,DR-08,Draw Frame,DR-08 - Draw Frame,39.4,3.0,,Running,Normal
+2026-12-04,01:33:52,DR-09,Draw Frame,DR-09 - Draw Frame,57.8,3.99,,Running,Normal
+2026-12-04,01:33:52,DR-10,Draw Frame,DR-10 - Draw Frame,77.6,2.09,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,SP-001,Simplex,SP-001 - Simplex,61.1,1.64,,Running,Normal
+2026-12-04,01:33:52,SP-002,Simplex,SP-002 - Simplex,38.1,3.42,,Stopped,Normal
+2026-12-04,01:33:52,SP-003,Simplex,SP-003 - Simplex,67.4,2.03,,Running,Normal
+2026-12-04,01:33:52,SP-004,Simplex,SP-004 - Simplex,71.4,3.77,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,SP-005,Simplex,SP-005 - Simplex,53.9,1.55,,Running,Normal
+2026-12-04,01:33:52,SP-006,Simplex,SP-006 - Simplex,64.0,2.58,,Running,Normal
+2026-12-04,01:33:52,SP-007,Simplex,SP-007 - Simplex,59.5,3.73,,Running,Normal
+2026-12-04,01:33:52,SP-008,Simplex,SP-008 - Simplex,72.7,1.72,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,BR-001,Uni Flock A-11,BR-001 - Uni Flock A-11,78.2,2.07,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,BR-002,Multi Mixture,BR-002 - Multi Mixture,67.9,1.73,,Running,Normal
+2026-12-04,01:33:52,BR-003,A-79,BR-003 - A-79,69.9,4.02,,Running,Normal
+2026-12-04,01:33:52,BR-004,B-11,BR-004 - B-11,84.9,1.73,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:52,BR-005,Jossi vision shield,BR-005 - Jossi vision shield,47.6,1.32,,Running,Normal
+2026-12-04,01:33:52,BR-006,Uni Control,BR-006 - Uni Control,46.3,4.89,,Running,HIGH VIBRATION
+2026-12-04,01:33:54,RF-001,Ring Frame K45,RF-001 - Ring Frame K45,83.6,2.6,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,RF-002,Ring Frame K45,RF-002 - Ring Frame K45,80.4,1.45,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,RF-003,Ring Frame K45,RF-003 - Ring Frame K45,70.5,2.91,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,RF-004,Ring Frame K45,RF-004 - Ring Frame K45,35.4,4.49,,Running,Normal
+2026-12-04,01:33:54,RF-005,Ring Frame K45,RF-005 - Ring Frame K45,70.5,2.36,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,RF-006,Ring Frame K45,RF-006 - Ring Frame K45,51.0,3.88,,Running,Normal
+2026-12-04,01:33:54,RF-007,Ring Frame G33,RF-007 - Ring Frame G33,38.0,3.41,,Running,Normal
+2026-12-04,01:33:54,RF-008,Ring Frame G34,RF-008 - Ring Frame G34,71.5,1.45,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,RF-009,Ring Frame G35,RF-009 - Ring Frame G35,43.1,4.68,,Running,HIGH VIBRATION
+2026-12-04,01:33:54,RF-010,Ring Frame G36,RF-010 - Ring Frame G36,55.5,3.8,,Running,Normal
+2026-12-04,01:33:54,RF-011,Ring Frame G37,RF-011 - Ring Frame G37,71.4,1.59,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,RF-012,Ring Frame G38,RF-012 - Ring Frame G38,74.3,2.14,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,RF-013,Ring Frame G39,RF-013 - Ring Frame G39,39.6,3.74,,Running,Normal
+2026-12-04,01:33:54,RF-014,Ring Frame G40,RF-014 - Ring Frame G40,56.6,1.59,,Running,Normal
+2026-12-04,01:33:54,CW-001,Cone winding 21C,CW-001 - Cone winding 21C,35.9,2.81,,Running,Normal
+2026-12-04,01:33:54,CW-002,Cone winding 21C,CW-002 - Cone winding 21C,76.5,1.83,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,CW-003,Cone winding 21C,CW-003 - Cone winding 21C,65.9,4.92,,Running,HIGH VIBRATION
+2026-12-04,01:33:54,CW-004,Cone winding 21C,CW-004 - Cone winding 21C,63.9,1.11,,Running,Normal
+2026-12-04,01:33:54,CW-005,Cone winding 21C,CW-005 - Cone winding 21C,37.4,3.48,,Stopped,Normal
+2026-12-04,01:33:54,CW-006,Cone winding 21C,CW-006 - Cone winding 21C,62.8,1.36,,Running,Normal
+2026-12-04,01:33:54,CW-007,Cone winding 21C,CW-007 - Cone winding 21C,48.6,2.26,,Running,Normal
+2026-12-04,01:33:54,CW-008,Cone winding 21C,CW-008 - Cone winding 21C,59.5,3.51,,Running,Normal
+2026-12-04,01:33:54,CD-01,Carding C-60,CD-01 - Carding C-60,39.9,2.09,,Running,Normal
+2026-12-04,01:33:54,CD-02,Carding C-60,CD-02 - Carding C-60,54.0,3.55,,Running,Normal
+2026-12-04,01:33:54,CD-03,Carding C-60,CD-03 - Carding C-60,61.3,3.33,,Running,Normal
+2026-12-04,01:33:54,CD-04,Carding C-60,CD-04 - Carding C-60,46.7,1.34,,Running,Normal
+2026-12-04,01:33:54,CD-05,Carding C-60,CD-05 - Carding C-60,66.1,2.54,,Running,Normal
+2026-12-04,01:33:54,CD-06,Carding C-60,CD-06 - Carding C-60,40.2,3.82,,Running,Normal
+2026-12-04,01:33:54,CD-07,Carding C-60,CD-07 - Carding C-60,68.9,1.61,,Running,Normal
+2026-12-04,01:33:54,CD-08,Carding C-60,CD-08 - Carding C-60,41.5,1.36,,Running,Normal
+2026-12-04,01:33:54,CD-09,Carding C-60,CD-09 - Carding C-60,48.2,2.1,,Running,Normal
+2026-12-04,01:33:54,CD-10,Carding C-60,CD-10 - Carding C-60,51.2,2.5,,Running,Normal
+2026-12-04,01:33:54,CD-11,Carding C-60,CD-11 - Carding C-60,40.3,4.64,,Running,HIGH VIBRATION
+2026-12-04,01:33:54,CD-12,Carding C-60,CD-12 - Carding C-60,37.5,1.77,,Running,Normal
+2026-12-04,01:33:54,DR-01,Draw Frame,DR-01 - Draw Frame,61.8,4.87,,Running,HIGH VIBRATION
+2026-12-04,01:33:54,DR-02,Draw Frame,DR-02 - Draw Frame,61.1,1.65,,Running,Normal
+2026-12-04,01:33:54,DR-03,Draw Frame,DR-03 - Draw Frame,39.1,2.43,,Running,Normal
+2026-12-04,01:33:54,DR-04,Draw Frame,DR-04 - Draw Frame,44.0,2.27,,Running,Normal
+2026-12-04,01:33:54,DR-05,Draw Frame,DR-05 - Draw Frame,35.6,3.25,,Running,Normal
+2026-12-04,01:33:54,DR-06,Draw Frame,DR-06 - Draw Frame,41.8,3.76,,Running,Normal
+2026-12-04,01:33:54,DR-07,Draw Frame,DR-07 - Draw Frame,54.1,4.37,,Running,Normal
+2026-12-04,01:33:54,DR-08,Draw Frame,DR-08 - Draw Frame,66.8,4.36,,Stopped,Normal
+2026-12-04,01:33:54,DR-09,Draw Frame,DR-09 - Draw Frame,79.6,4.8,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:54,DR-10,Draw Frame,DR-10 - Draw Frame,64.6,3.25,,Running,Normal
+2026-12-04,01:33:54,SP-001,Simplex,SP-001 - Simplex,36.8,1.73,,Running,Normal
+2026-12-04,01:33:54,SP-002,Simplex,SP-002 - Simplex,54.0,1.55,,Running,Normal
+2026-12-04,01:33:54,SP-003,Simplex,SP-003 - Simplex,35.5,2.97,,Running,Normal
+2026-12-04,01:33:54,SP-004,Simplex,SP-004 - Simplex,79.6,2.52,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,SP-005,Simplex,SP-005 - Simplex,44.7,1.9,,Running,Normal
+2026-12-04,01:33:54,SP-006,Simplex,SP-006 - Simplex,39.2,2.64,,Running,Normal
+2026-12-04,01:33:54,SP-007,Simplex,SP-007 - Simplex,74.6,1.86,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,SP-008,Simplex,SP-008 - Simplex,39.7,4.39,,Running,Normal
+2026-12-04,01:33:54,BR-001,Uni Flock A-11,BR-001 - Uni Flock A-11,50.5,4.52,,Running,HIGH VIBRATION
+2026-12-04,01:33:54,BR-002,Multi Mixture,BR-002 - Multi Mixture,55.2,1.7,,Running,Normal
+2026-12-04,01:33:54,BR-003,A-79,BR-003 - A-79,71.8,2.68,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,BR-004,B-11,BR-004 - B-11,65.6,4.41,,Running,Normal
+2026-12-04,01:33:54,BR-005,Jossi vision shield,BR-005 - Jossi vision shield,72.2,2.18,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:54,BR-006,Uni Control,BR-006 - Uni Control,71.5,3.99,,Stopped,HIGH TEMPERATURE
+2026-12-04,01:33:56,RF-001,Ring Frame K45,RF-001 - Ring Frame K45,42.1,2.05,,Running,Normal
+2026-12-04,01:33:56,RF-002,Ring Frame K45,RF-002 - Ring Frame K45,54.0,3.49,,Running,Normal
+2026-12-04,01:33:56,RF-003,Ring Frame K45,RF-003 - Ring Frame K45,60.7,3.07,,Running,Normal
+2026-12-04,01:33:56,RF-004,Ring Frame K45,RF-004 - Ring Frame K45,65.4,2.74,,Running,Normal
+2026-12-04,01:33:56,RF-005,Ring Frame K45,RF-005 - Ring Frame K45,65.5,4.27,,Running,Normal
+2026-12-04,01:33:56,RF-006,Ring Frame K45,RF-006 - Ring Frame K45,37.5,4.24,,Running,Normal
+2026-12-04,01:33:56,RF-007,Ring Frame G33,RF-007 - Ring Frame G33,82.2,3.13,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,RF-008,Ring Frame G34,RF-008 - Ring Frame G34,45.9,1.28,,Running,Normal
+2026-12-04,01:33:56,RF-009,Ring Frame G35,RF-009 - Ring Frame G35,36.3,3.71,,Running,Normal
+2026-12-04,01:33:56,RF-010,Ring Frame G36,RF-010 - Ring Frame G36,64.6,1.67,,Running,Normal
+2026-12-04,01:33:56,RF-011,Ring Frame G37,RF-011 - Ring Frame G37,61.7,2.27,,Running,Normal
+2026-12-04,01:33:56,RF-012,Ring Frame G38,RF-012 - Ring Frame G38,63.8,1.79,,Running,Normal
+2026-12-04,01:33:56,RF-013,Ring Frame G39,RF-013 - Ring Frame G39,45.1,2.72,,Running,Normal
+2026-12-04,01:33:56,RF-014,Ring Frame G40,RF-014 - Ring Frame G40,59.5,3.34,,Running,Normal
+2026-12-04,01:33:56,CW-001,Cone winding 21C,CW-001 - Cone winding 21C,73.1,4.73,,Stopped,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:56,CW-002,Cone winding 21C,CW-002 - Cone winding 21C,83.5,3.76,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CW-003,Cone winding 21C,CW-003 - Cone winding 21C,55.6,2.95,,Running,Normal
+2026-12-04,01:33:56,CW-004,Cone winding 21C,CW-004 - Cone winding 21C,49.5,3.61,,Running,Normal
+2026-12-04,01:33:56,CW-005,Cone winding 21C,CW-005 - Cone winding 21C,39.8,1.35,,Stopped,Normal
+2026-12-04,01:33:56,CW-006,Cone winding 21C,CW-006 - Cone winding 21C,80.2,1.96,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CW-007,Cone winding 21C,CW-007 - Cone winding 21C,54.3,1.7,,Running,Normal
+2026-12-04,01:33:56,CW-008,Cone winding 21C,CW-008 - Cone winding 21C,75.1,2.53,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-01,Carding C-60,CD-01 - Carding C-60,84.7,2.3,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-02,Carding C-60,CD-02 - Carding C-60,71.9,4.42,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-03,Carding C-60,CD-03 - Carding C-60,80.5,1.0,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-04,Carding C-60,CD-04 - Carding C-60,71.3,2.44,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-05,Carding C-60,CD-05 - Carding C-60,75.0,4.2,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-06,Carding C-60,CD-06 - Carding C-60,74.5,2.33,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-07,Carding C-60,CD-07 - Carding C-60,71.2,3.5,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-08,Carding C-60,CD-08 - Carding C-60,55.8,4.18,,Running,Normal
+2026-12-04,01:33:56,CD-09,Carding C-60,CD-09 - Carding C-60,76.7,3.84,,Stopped,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-10,Carding C-60,CD-10 - Carding C-60,82.0,3.75,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-11,Carding C-60,CD-11 - Carding C-60,83.5,2.58,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,CD-12,Carding C-60,CD-12 - Carding C-60,54.3,4.42,,Running,Normal
+2026-12-04,01:33:56,DR-01,Draw Frame,DR-01 - Draw Frame,78.1,3.51,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,DR-02,Draw Frame,DR-02 - Draw Frame,59.1,1.62,,Running,Normal
+2026-12-04,01:33:56,DR-03,Draw Frame,DR-03 - Draw Frame,80.1,4.77,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:56,DR-04,Draw Frame,DR-04 - Draw Frame,48.9,3.24,,Running,Normal
+2026-12-04,01:33:56,DR-05,Draw Frame,DR-05 - Draw Frame,72.5,2.03,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,DR-06,Draw Frame,DR-06 - Draw Frame,73.6,2.66,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,DR-07,Draw Frame,DR-07 - Draw Frame,68.1,3.26,,Running,Normal
+2026-12-04,01:33:56,DR-08,Draw Frame,DR-08 - Draw Frame,72.7,3.28,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,DR-09,Draw Frame,DR-09 - Draw Frame,84.1,2.0,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,DR-10,Draw Frame,DR-10 - Draw Frame,83.5,2.03,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:56,SP-001,Simplex,SP-001 - Simplex,36.5,2.16,,Running,Normal
+2026-12-04,01:33:56,SP-002,Simplex,SP-002 - Simplex,50.5,2.89,,Running,Normal
+2026-12-04,01:33:56,SP-003,Simplex,SP-003 - Simplex,69.7,4.3,,Running,Normal
+2026-12-04,01:33:56,SP-004,Simplex,SP-004 - Simplex,56.6,3.38,,Running,Normal
+2026-12-04,01:33:56,SP-005,Simplex,SP-005 - Simplex,58.8,4.99,,Running,HIGH VIBRATION
+2026-12-04,01:33:56,SP-006,Simplex,SP-006 - Simplex,56.5,2.45,,Running,Normal
+2026-12-04,01:33:56,SP-007,Simplex,SP-007 - Simplex,66.7,2.85,,Running,Normal
+2026-12-04,01:33:56,SP-008,Simplex,SP-008 - Simplex,63.9,4.71,,Running,HIGH VIBRATION
+2026-12-04,01:33:56,BR-001,Uni Flock A-11,BR-001 - Uni Flock A-11,61.5,3.35,,Running,Normal
+2026-12-04,01:33:56,BR-002,Multi Mixture,BR-002 - Multi Mixture,47.0,3.31,,Running,Normal
+2026-12-04,01:33:56,BR-003,A-79,BR-003 - A-79,67.5,1.07,,Running,Normal
+2026-12-04,01:33:56,BR-004,B-11,BR-004 - B-11,36.9,1.94,,Running,Normal
+2026-12-04,01:33:56,BR-005,Jossi vision shield,BR-005 - Jossi vision shield,62.2,3.54,,Running,Normal
+2026-12-04,01:33:56,BR-006,Uni Control,BR-006 - Uni Control,51.2,2.81,,Running,Normal
+2026-12-04,01:33:58,RF-001,Ring Frame K45,RF-001 - Ring Frame K45,35.3,2.22,,Running,Normal
+2026-12-04,01:33:58,RF-002,Ring Frame K45,RF-002 - Ring Frame K45,67.2,1.73,,Running,Normal
+2026-12-04,01:33:58,RF-003,Ring Frame K45,RF-003 - Ring Frame K45,58.2,3.68,,Running,Normal
+2026-12-04,01:33:58,RF-004,Ring Frame K45,RF-004 - Ring Frame K45,58.5,4.28,,Running,Normal
+2026-12-04,01:33:58,RF-005,Ring Frame K45,RF-005 - Ring Frame K45,81.4,3.67,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:58,RF-006,Ring Frame K45,RF-006 - Ring Frame K45,42.9,2.35,,Running,Normal
+2026-12-04,01:33:58,RF-007,Ring Frame G33,RF-007 - Ring Frame G33,73.3,4.4,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:58,RF-008,Ring Frame G34,RF-008 - Ring Frame G34,81.8,3.59,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:58,RF-009,Ring Frame G35,RF-009 - Ring Frame G35,66.2,2.17,,Running,Normal
+2026-12-04,01:33:58,RF-010,Ring Frame G36,RF-010 - Ring Frame G36,51.1,4.71,,Running,HIGH VIBRATION
+2026-12-04,01:33:58,RF-011,Ring Frame G37,RF-011 - Ring Frame G37,53.4,1.55,,Running,Normal
+2026-12-04,01:33:58,RF-012,Ring Frame G38,RF-012 - Ring Frame G38,42.1,3.48,,Stopped,Normal
+2026-12-04,01:33:58,RF-013,Ring Frame G39,RF-013 - Ring Frame G39,48.1,3.24,,Running,Normal
+2026-12-04,01:33:58,RF-014,Ring Frame G40,RF-014 - Ring Frame G40,64.7,1.15,,Running,Normal
+2026-12-04,01:33:58,CW-001,Cone winding 21C,CW-001 - Cone winding 21C,70.5,3.3,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:58,CW-002,Cone winding 21C,CW-002 - Cone winding 21C,39.9,2.64,,Running,Normal
+2026-12-04,01:33:58,CW-003,Cone winding 21C,CW-003 - Cone winding 21C,44.2,2.48,,Running,Normal
+2026-12-04,01:33:58,CW-004,Cone winding 21C,CW-004 - Cone winding 21C,38.6,2.71,,Running,Normal
+2026-12-04,01:33:58,CW-005,Cone winding 21C,CW-005 - Cone winding 21C,57.0,2.94,,Running,Normal
+2026-12-04,01:33:58,CW-006,Cone winding 21C,CW-006 - Cone winding 21C,57.9,2.67,,Running,Normal
+2026-12-04,01:33:58,CW-007,Cone winding 21C,CW-007 - Cone winding 21C,55.6,2.71,,Running,Normal
+2026-12-04,01:33:58,CW-008,Cone winding 21C,CW-008 - Cone winding 21C,39.4,3.64,,Running,Normal
+2026-12-04,01:33:58,CD-01,Carding C-60,CD-01 - Carding C-60,36.3,4.82,,Running,HIGH VIBRATION
+2026-12-04,01:33:59,CD-02,Carding C-60,CD-02 - Carding C-60,66.9,3.81,,Running,Normal
+2026-12-04,01:33:59,CD-03,Carding C-60,CD-03 - Carding C-60,46.5,2.62,,Running,Normal
+2026-12-04,01:33:59,CD-04,Carding C-60,CD-04 - Carding C-60,54.2,3.57,,Running,Normal
+2026-12-04,01:33:59,CD-05,Carding C-60,CD-05 - Carding C-60,59.5,3.1,,Running,Normal
+2026-12-04,01:33:59,CD-06,Carding C-60,CD-06 - Carding C-60,73.7,4.51,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:59,CD-07,Carding C-60,CD-07 - Carding C-60,81.4,4.81,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:59,CD-08,Carding C-60,CD-08 - Carding C-60,55.0,3.64,,Running,Normal
+2026-12-04,01:33:59,CD-09,Carding C-60,CD-09 - Carding C-60,37.4,2.0,,Running,Normal
+2026-12-04,01:33:59,CD-10,Carding C-60,CD-10 - Carding C-60,80.9,4.87,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:59,CD-11,Carding C-60,CD-11 - Carding C-60,54.6,2.87,,Running,Normal
+2026-12-04,01:33:59,CD-12,Carding C-60,CD-12 - Carding C-60,73.8,1.8,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:59,DR-01,Draw Frame,DR-01 - Draw Frame,66.6,1.47,,Running,Normal
+2026-12-04,01:33:59,DR-02,Draw Frame,DR-02 - Draw Frame,55.4,2.02,,Running,Normal
+2026-12-04,01:33:59,DR-03,Draw Frame,DR-03 - Draw Frame,43.4,4.32,,Running,Normal
+2026-12-04,01:33:59,DR-04,Draw Frame,DR-04 - Draw Frame,54.9,4.83,,Running,HIGH VIBRATION
+2026-12-04,01:33:59,DR-05,Draw Frame,DR-05 - Draw Frame,56.7,4.27,,Running,Normal
+2026-12-04,01:33:59,DR-06,Draw Frame,DR-06 - Draw Frame,49.2,3.08,,Stopped,Normal
+2026-12-04,01:33:59,DR-07,Draw Frame,DR-07 - Draw Frame,81.4,3.64,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:59,DR-08,Draw Frame,DR-08 - Draw Frame,68.9,1.17,,Running,Normal
+2026-12-04,01:33:59,DR-09,Draw Frame,DR-09 - Draw Frame,52.3,3.83,,Running,Normal
+2026-12-04,01:33:59,DR-10,Draw Frame,DR-10 - Draw Frame,74.4,4.79,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:59,SP-001,Simplex,SP-001 - Simplex,70.8,4.78,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:59,SP-002,Simplex,SP-002 - Simplex,77.6,4.71,,Running,HIGH TEMPERATURE | HIGH VIBRATION
+2026-12-04,01:33:59,SP-003,Simplex,SP-003 - Simplex,62.8,2.5,,Running,Normal
+2026-12-04,01:33:59,SP-004,Simplex,SP-004 - Simplex,76.7,2.61,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:59,SP-005,Simplex,SP-005 - Simplex,45.8,4.41,,Running,Normal
+2026-12-04,01:33:59,SP-006,Simplex,SP-006 - Simplex,48.5,4.54,,Running,HIGH VIBRATION
+2026-12-04,01:33:59,SP-007,Simplex,SP-007 - Simplex,53.1,3.99,,Running,Normal
+2026-12-04,01:33:59,SP-008,Simplex,SP-008 - Simplex,50.1,2.74,,Running,Normal
+2026-12-04,01:33:59,BR-001,Uni Flock A-11,BR-001 - Uni Flock A-11,74.8,1.53,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:59,BR-002,Multi Mixture,BR-002 - Multi Mixture,82.8,1.47,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:59,BR-003,A-79,BR-003 - A-79,36.3,2.58,,Running,Normal
+2026-12-04,01:33:59,BR-004,B-11,BR-004 - B-11,76.9,2.59,,Running,HIGH TEMPERATURE
+2026-12-04,01:33:59,BR-005,Jossi vision shield,BR-005 - Jossi vision shield,47.4,3.9,,Stopped,Normal
+2026-12-04,01:33:59,BR-006,Uni Control,BR-006 - Uni Control,84.4,1.81,,Running,HIGH TEMPERATURE

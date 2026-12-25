@@ -1,0 +1,14 @@
+{
+  "visible_fields": [
+    "RPM/Speed",
+    "Run Hours",
+    "Production kg",
+    "Efficiency"
+  ],
+  "visible_controls": [
+    "Unit filter",
+    "Section filter",
+    "Machine status filter",
+    "Machine filter"
+  ]
+}
