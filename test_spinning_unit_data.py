@@ -1,6 +1,8 @@
 import csv
+import random
 import tempfile
 import unittest
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -9,8 +11,11 @@ from spinning_unit_data import (
     build_esp32_reading,
     calculate_efficiency,
     calculate_production,
+    generate_demo_snapshot,
+    load_machine_master,
     read_latest_machine_record,
     update_machine_correction_factor,
+    update_machine_production_formula,
 )
 
 
@@ -97,13 +102,54 @@ class ESP32ReadingTests(unittest.TestCase):
         self.assertEqual(reading["ESP32 Status"], "INPUT CONFLICT")
         self.assertEqual(reading["Data Source"], "ESP32")
 
+    def test_loads_machine_master_with_whitespace_padded_headers(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "machine_master.csv"
+            with path.open("w", newline="", encoding="utf-8") as file:
+                writer = csv.DictWriter(
+                    file,
+                    fieldnames=[
+                        "machine_id",
+                        " serial_no ",
+                        " unit ",
+                        " section ",
+                        " machine_name ",
+                        " has_rpm_speed ",
+                        " correction_factor ",
+                    ],
+                )
+                writer.writeheader()
+                writer.writerow(
+                    {
+                        "machine_id": "U03-001",
+                        " serial_no ": "1",
+                        " unit ": "Unit 03",
+                        " section ": "Ring Multi",
+                        " machine_name ": "Ring Frame G-33 # 1",
+                        " has_rpm_speed ": "true",
+                        " correction_factor ": "1.25",
+                    }
+                )
+
+            machines = load_machine_master(path)
+
+        self.assertEqual(machines, (self.machine,))
+
     def test_calculates_production_and_efficiency(self) -> None:
         self.assertEqual(calculate_production(1200, 8, 1.25), 12000)
+        self.assertEqual(
+            calculate_production(1200, 8, 1.25, "rpm * run_hours / correction_factor"),
+            7680,
+        )
         self.assertEqual(calculate_efficiency(4), 50)
         self.assertEqual(calculate_efficiency(8), 100)
         self.assertEqual(calculate_efficiency(12), 100)
         self.assertEqual(calculate_production("", 8, 1.25), "")
         self.assertEqual(calculate_efficiency(""), "")
+        with self.assertRaises(ValueError):
+            calculate_production(1200, 8, 1.25, "__import__('os')")
+        self.assertEqual(calculate_production("", 8, 1.25, "run_hours * 2"), 16)
+        self.assertEqual(calculate_production("", 8, 1.25, "(-1) ** 0.5"), "")
 
     def test_applies_machine_correction_factor_to_esp32_reading(self) -> None:
         record = self.record(Running_Hours="8", RPM="1200")
@@ -116,6 +162,36 @@ class ESP32ReadingTests(unittest.TestCase):
         self.assertEqual(reading["Production kg"], 12000)
         self.assertEqual(reading["Efficiency %"], 100)
         self.assertEqual(reading["Correction Factor"], 1.25)
+
+    def test_applies_machine_production_formula_to_esp32_reading(self) -> None:
+        machine = replace(
+            self.machine,
+            production_formula="rpm * run_hours + correction_factor",
+        )
+        reading = build_esp32_reading(
+            machine,
+            self.record(Running_Hours="8", RPM="1200"),
+            now=self.now,
+        )
+
+        self.assertEqual(reading["Production kg"], 9601.25)
+
+    def test_demo_uses_machine_formula_without_rpm_input(self) -> None:
+        machine = replace(
+            self.machine,
+            has_rpm_speed=False,
+            production_formula="run_hours * correction_factor",
+        )
+        reading = generate_demo_snapshot(
+            [machine],
+            rng=random.Random(1),
+        )[0]
+
+        self.assertEqual(reading["RPM/Speed"], "")
+        self.assertEqual(
+            reading["Production kg"],
+            round(float(reading["Run Hours"]) * machine.correction_factor, 2),
+        )
 
     def test_reads_laydown_change_as_count_change_stop(self) -> None:
         reading = build_esp32_reading(
@@ -153,6 +229,42 @@ class ESP32ReadingTests(unittest.TestCase):
                     file,
                     fieldnames=[
                         "machine_id",
+                        " serial_no ",
+                        " unit ",
+                        " section ",
+                        " machine_name ",
+                        " has_rpm_speed ",
+                        " correction_factor ",
+                    ],
+                )
+                writer.writeheader()
+                writer.writerow(
+                    {
+                        "machine_id": "U03-001",
+                        " serial_no ": "1",
+                        " unit ": "Unit 03",
+                        " section ": "Ring Multi",
+                        " machine_name ": "Ring Frame G-33 # 1",
+                        " has_rpm_speed ": "true",
+                        " correction_factor ": "1.0",
+                    }
+                )
+
+            update_machine_correction_factor(path, "U03-001", 0.5)
+
+            with path.open("r", newline="", encoding="utf-8") as file:
+                row = next(csv.DictReader(file))
+
+        self.assertEqual(row["correction_factor"], "0.5")
+
+    def test_saves_and_loads_per_machine_production_formula(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "machine_master.csv"
+            with path.open("w", newline="", encoding="utf-8") as file:
+                writer = csv.DictWriter(
+                    file,
+                    fieldnames=[
+                        "machine_id",
                         "serial_no",
                         "unit",
                         "section",
@@ -170,16 +282,30 @@ class ESP32ReadingTests(unittest.TestCase):
                         "section": "Ring Multi",
                         "machine_name": "Ring Frame G-33 # 1",
                         "has_rpm_speed": "true",
-                        "correction_factor": "1.0",
+                        "correction_factor": "1.25",
                     }
                 )
 
-            update_machine_correction_factor(path, "U03-001", 0.5)
+            update_machine_production_formula(
+                path,
+                "U03-001",
+                "rpm * run_hours + correction_factor",
+            )
+            machine = load_machine_master(path)[0]
 
-            with path.open("r", newline="", encoding="utf-8") as file:
-                row = next(csv.DictReader(file))
-
-        self.assertEqual(row["correction_factor"], "0.5")
+        self.assertEqual(
+            machine.production_formula,
+            "rpm * run_hours + correction_factor",
+        )
+        self.assertEqual(
+            calculate_production(
+                1200,
+                8,
+                machine.correction_factor,
+                machine.production_formula,
+            ),
+            9601.25,
+        )
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import ast
 import csv
-import random
 import math
+import operator
+import random
 from collections import deque
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -20,6 +22,31 @@ STATUS_OPTIONS = (
 )
 
 STATUS_WEIGHTS = (80, 5, 3, 3, 4, 3, 2)
+DEFAULT_PRODUCTION_FORMULA = "rpm * run_hours * correction_factor"
+PRODUCTION_FORMULA_VARIABLES = {"rpm", "run_hours", "correction_factor"}
+_FORMULA_BINARY_OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+}
+_FORMULA_UNARY_OPERATORS = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+_FORMULA_NODE_TYPES = (
+    ast.Expression,
+    ast.BinOp,
+    ast.UnaryOp,
+    ast.Constant,
+    ast.Name,
+    ast.Load,
+    *tuple(_FORMULA_BINARY_OPERATORS),
+    *tuple(_FORMULA_UNARY_OPERATORS),
+)
 
 LOG_FIELDS = (
     "Timestamp",
@@ -53,6 +80,7 @@ class Machine:
     machine_name: str
     has_rpm_speed: bool
     correction_factor: float
+    production_formula: str = DEFAULT_PRODUCTION_FORMULA
 
 
 def _required_value(row: Mapping[str, str | None], field: str, row_number: int) -> str:
@@ -60,6 +88,61 @@ def _required_value(row: Mapping[str, str | None], field: str, row_number: int) 
     if not value:
         raise ValueError(f"Machine master row {row_number} has an empty {field!r}.")
     return value
+
+
+def _parse_production_formula(formula: str) -> ast.Expression:
+    normalized_formula = formula.strip()
+    if not normalized_formula:
+        raise ValueError("Production formula cannot be empty.")
+    if len(normalized_formula) > 256:
+        raise ValueError("Production formula cannot exceed 256 characters.")
+    try:
+        expression = ast.parse(normalized_formula, mode="eval")
+    except SyntaxError as exc:
+        raise ValueError("Production formula has invalid syntax.") from exc
+
+    for node in ast.walk(expression):
+        if not isinstance(node, _FORMULA_NODE_TYPES):
+            raise ValueError(
+                "Production formula may use only arithmetic operators and "
+                "the variables rpm, run_hours, and correction_factor."
+            )
+        if isinstance(node, ast.Name) and node.id not in PRODUCTION_FORMULA_VARIABLES:
+            raise ValueError(
+                f"Production formula uses unsupported variable {node.id!r}."
+            )
+        if isinstance(node, ast.Constant) and type(node.value) not in {int, float}:
+            raise ValueError("Production formula constants must be numbers.")
+
+    return expression
+
+
+def validate_production_formula(formula: str) -> str:
+    _parse_production_formula(formula)
+    normalized_formula = formula.strip()
+    return normalized_formula
+
+
+def _evaluate_formula_node(
+    node: ast.expr,
+    values: Mapping[str, float],
+) -> float:
+    if isinstance(node, ast.Constant):
+        return float(node.value)
+    if isinstance(node, ast.Name):
+        return values[node.id]
+    if isinstance(node, ast.UnaryOp):
+        operation = _FORMULA_UNARY_OPERATORS[type(node.op)]
+        return operation(_evaluate_formula_node(node.operand, values))
+    if isinstance(node, ast.BinOp):
+        operation = _FORMULA_BINARY_OPERATORS[type(node.op)]
+        return operation(
+            _evaluate_formula_node(node.left, values),
+            _evaluate_formula_node(node.right, values),
+        )
+    if isinstance(node, ast.Expression):
+        return _evaluate_formula_node(node.body, values)
+    raise ValueError("Production formula contains an unsupported expression.")
 
 
 def load_machine_master(path: Path) -> tuple[Machine, ...]:
@@ -79,6 +162,7 @@ def load_machine_master(path: Path) -> tuple[Machine, ...]:
         reader = csv.DictReader(file)
         if reader.fieldnames is None:
             raise ValueError(f"Machine master {path.name!r} has no header row.")
+        reader.fieldnames = [field.strip() for field in reader.fieldnames]
         missing_fields = required_fields.difference(reader.fieldnames)
         if missing_fields:
             raise ValueError(
@@ -116,6 +200,18 @@ def load_machine_master(path: Path) -> tuple[Machine, ...]:
                     f"correction_factor value {correction_factor_text!r}."
                 )
 
+            formula_text = (
+                (row.get("production_formula") or "").strip()
+                or DEFAULT_PRODUCTION_FORMULA
+            )
+            try:
+                production_formula = validate_production_formula(formula_text)
+            except ValueError as exc:
+                raise ValueError(
+                    f"Machine master row {row_number} has invalid "
+                    f"production_formula: {exc}"
+                ) from exc
+
             machines.append(
                 Machine(
                     machine_id=machine_id,
@@ -125,6 +221,7 @@ def load_machine_master(path: Path) -> tuple[Machine, ...]:
                     machine_name=_required_value(row, "machine_name", row_number),
                     has_rpm_speed=rpm_value == "true",
                     correction_factor=correction_factor,
+                    production_formula=production_formula,
                 )
             )
 
@@ -137,19 +234,51 @@ def calculate_production(
     rpm_speed: object,
     run_hours: object,
     correction_factor: float,
+    formula: str = DEFAULT_PRODUCTION_FORMULA,
 ) -> float | str:
-    if rpm_speed == "" or rpm_speed is None or run_hours == "" or run_hours is None:
+    expression = _parse_production_formula(formula)
+    formula_variables = {
+        node.id for node in ast.walk(expression) if isinstance(node, ast.Name)
+    }
+    if "rpm" in formula_variables and (rpm_speed == "" or rpm_speed is None):
+        return ""
+    if "run_hours" in formula_variables and (run_hours == "" or run_hours is None):
         return ""
     try:
-        rpm = float(rpm_speed)
-        hours = float(run_hours)
+        rpm = float(rpm_speed) if "rpm" in formula_variables else 0.0
+        hours = float(run_hours) if "run_hours" in formula_variables else 0.0
     except (TypeError, ValueError):
         return ""
-    if not math.isfinite(rpm) or not math.isfinite(hours):
+    if (
+        ("rpm" in formula_variables and not math.isfinite(rpm))
+        or ("run_hours" in formula_variables and not math.isfinite(hours))
+        or not math.isfinite(correction_factor)
+    ):
         return ""
-    if rpm < 0 or hours < 0:
+    if (
+        ("rpm" in formula_variables and rpm < 0)
+        or ("run_hours" in formula_variables and hours < 0)
+        or correction_factor < 0
+    ):
         return ""
-    return round(rpm * hours * correction_factor, 2)
+    try:
+        production = _evaluate_formula_node(
+            expression,
+            {
+                "rpm": rpm,
+                "run_hours": hours,
+                "correction_factor": correction_factor,
+            },
+        )
+    except (ArithmeticError, ValueError):
+        return ""
+    if (
+        not isinstance(production, (int, float))
+        or not math.isfinite(production)
+        or production < 0
+    ):
+        return ""
+    return round(production, 2)
 
 
 def calculate_efficiency(run_hours: object) -> float | str:
@@ -196,7 +325,10 @@ def generate_demo_snapshot(
             "Temp 1": round(random_source.uniform(20.0, 85.0), 1),
             "Run Hours": run_hours,
             "Production kg": calculate_production(
-                rpm_speed, run_hours, machine.correction_factor
+                rpm_speed,
+                run_hours,
+                machine.correction_factor,
+                machine.production_formula,
             ),
             "Efficiency %": calculate_efficiency(run_hours),
             "Correction Factor": machine.correction_factor,
@@ -382,7 +514,10 @@ def build_esp32_reading(
         "RPM/Speed": rpm_speed,
         "Run Hours": running_hours,
         "Production kg": calculate_production(
-            rpm_speed, running_hours, machine.correction_factor
+            rpm_speed,
+            running_hours,
+            machine.correction_factor,
+            machine.production_formula,
         ),
         "Efficiency %": calculate_efficiency(running_hours),
         "ESP32 Status": (record.get("Status") or "").strip(),
@@ -452,6 +587,8 @@ def update_machine_correction_factor(
 
     with path.open("r", newline="", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
+        if reader.fieldnames is not None:
+            reader.fieldnames = [field.strip() for field in reader.fieldnames]
         fieldnames = reader.fieldnames
         rows = list(reader)
 
@@ -462,6 +599,40 @@ def update_machine_correction_factor(
     for row in rows:
         if row.get("machine_id") == machine_id:
             row["correction_factor"] = str(correction_factor)
+            found = True
+            break
+    if not found:
+        raise ValueError(f"Machine ID {machine_id!r} does not exist.")
+
+    with path.open("w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def update_machine_production_formula(
+    path: Path,
+    machine_id: str,
+    formula: str,
+) -> None:
+    formula = validate_production_formula(formula)
+    if not path.exists():
+        raise OSError(f"Machine roster does not exist: {path}")
+
+    with path.open("r", newline="", encoding="utf-8-sig") as file:
+        reader = csv.DictReader(file)
+        if reader.fieldnames is None:
+            raise ValueError(f"Machine roster {path.name!r} has no header row.")
+        fieldnames = [field.strip() for field in reader.fieldnames]
+        if "production_formula" not in fieldnames:
+            fieldnames.append("production_formula")
+        reader.fieldnames = fieldnames
+        rows = list(reader)
+
+    found = False
+    for row in rows:
+        if row.get("machine_id") == machine_id:
+            row["production_formula"] = formula
             found = True
             break
     if not found:

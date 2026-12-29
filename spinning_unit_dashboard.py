@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import csv
 import hmac
-import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Literal
@@ -20,6 +19,15 @@ from spinning_unit_data import (
     read_latest_machine_record,
     read_recent_records,
     update_machine_correction_factor,
+    update_machine_production_formula,
+)
+from dashboard_permissions import (
+    VISIBLE_CONTROL_OPTIONS,
+    VISIBLE_FIELD_OPTIONS,
+    kpi_machines_for_selection,
+    load_permissions,
+    save_permissions,
+    visible_fields_for_machine,
 )
 
 APP_DIR = Path(__file__).resolve().parent
@@ -29,67 +37,6 @@ ESP32_DATA_PATH = APP_DIR / "machine_data.csv"
 ESP32_MACHINE_ID = "U03-001"
 REFRESH_SECONDS = 15
 PERMISSIONS_PATH = APP_DIR / "dashboard_permissions.json"
-VISIBLE_FIELD_OPTIONS = (
-    "RPM/Speed",
-    "KW/h",
-    "Vibration 1",
-    "Vibration 2",
-    "Temp 1",
-    "Temp 2",
-    "Run Hours",
-    "Production kg",
-    "Efficiency",
-    "Correction Factor",
-)
-VISIBLE_CONTROL_OPTIONS = (
-    "Unit filter",
-    "Section filter",
-    "Machine status filter",
-    "Machine filter",
-    "Automatic logging",
-    "Record current snapshot",
-    "Recorded readings log",
-)
-DEFAULT_PERMISSIONS = {
-    "visible_fields": list(VISIBLE_FIELD_OPTIONS),
-    "visible_controls": [
-        "Unit filter",
-        "Section filter",
-        "Machine status filter",
-        "Machine filter",
-    ],
-}
-
-
-def load_permissions() -> dict[str, list[str]]:
-    if not PERMISSIONS_PATH.exists():
-        return DEFAULT_PERMISSIONS.copy()
-    try:
-        data = json.loads(PERMISSIONS_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return DEFAULT_PERMISSIONS.copy()
-
-    visible_fields = [
-        field
-        for field in data.get("visible_fields", [])
-        if field in VISIBLE_FIELD_OPTIONS
-    ]
-    visible_controls = [
-        control
-        for control in data.get("visible_controls", [])
-        if control in VISIBLE_CONTROL_OPTIONS
-    ]
-    return {
-        "visible_fields": visible_fields,
-        "visible_controls": visible_controls,
-    }
-
-
-def save_permissions(permissions: dict[str, list[str]]) -> None:
-    PERMISSIONS_PATH.write_text(
-        json.dumps(permissions, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
 LOG_INTERVALS = {
     "1 minute": 60,
     "5 minutes": 300,
@@ -107,7 +54,7 @@ STATUS_COLORS: dict[str, Literal["green", "gray", "red", "orange", "blue"]] = {
 MACHINE_STATUS_FILTER_OPTIONS = (*STATUS_OPTIONS, "Closed")
 
 st.set_page_config(
-    page_title="FEROZE 1888 Mills | Spinning Unit Hub",
+    page_title="FEROZE 1888 Mills | DIGITAL SPINNING",
     page_icon=":material/settings:",
     layout="wide",
 )
@@ -117,7 +64,7 @@ st.session_state.setdefault("dashboard_role", "viewer")
 
 if not st.session_state["dashboard_authenticated"]:
     st.title("FEROZE 1888 Mills")
-    st.subheader("Spinning Unit Hub")
+    st.subheader("DIGITAL SPINNING")
 
     with st.container(border=True):
         login_password = st.text_input(
@@ -184,12 +131,15 @@ st.html(
     }
     .st-key-dashboard-title-right h2 {
         white-space: nowrap;
-        margin-bottom: 4px;
+        margin-bottom: 0;
+    }
+    .st-key-dashboard-title-right h2 a {
+        display: none;
     }
     .st-key-dashboard-title-right p {
         display: block;
         line-height: 1.25;
-        margin-top: 2px;
+        margin-top: 0;
         margin-bottom: 0;
     }
     [class*="st-key-status-left-"] {
@@ -203,15 +153,15 @@ st.html(
 title_column, details_column = st.columns([2, 1], gap="large")
 with title_column:
     st.title("FEROZE 1888 Mills")
+    st.markdown("**Machine Monitoring System**")
 with details_column:
     with st.container(
         horizontal_alignment="right",
         gap="xxsmall",
         key="dashboard-title-right",
     ):
-        st.header("Spinning Unit Hub")
         st.markdown(
-            "Machine Monitoring System  \nDesigned by M. Rashid Khan PE Hub",
+            "## DIGITAL SPINNING\n\n**M. Rashid Khan PE Hub**",
             text_alignment="right",
             width="stretch",
         )
@@ -224,8 +174,26 @@ with st.sidebar:
         st.rerun()
     st.header("Machine filters")
     units = sorted({machine.unit for machine in MACHINES})
-    permissions = load_permissions()
+    permissions = load_permissions(PERMISSIONS_PATH)
     visible_controls = permissions["visible_controls"]
+    available_machine_ids = [machine.machine_id for machine in MACHINES]
+    default_production_machine_ids = [
+        machine.machine_id
+        for machine in MACHINES
+        if machine.section in {"Ring", "Ring Multi"}
+    ]
+    production_kpi_machine_ids = kpi_machines_for_selection(
+        permissions,
+        "calculated_production",
+        default_production_machine_ids,
+        available_machine_ids,
+    )
+    efficiency_kpi_machine_ids = kpi_machines_for_selection(
+        permissions,
+        "average_efficiency",
+        available_machine_ids,
+        available_machine_ids,
+    )
     st.session_state.setdefault("is_admin", False)
 
     with st.expander("Administration", expanded=st.session_state["is_admin"]):
@@ -256,28 +224,183 @@ with st.sidebar:
                 st.session_state["is_admin"] = False
                 st.rerun()
 
-            selected_visible_fields = st.pills(
-                "Visible data fields",
-                VISIBLE_FIELD_OPTIONS,
-                selection_mode="multi",
-                default=permissions["visible_fields"],
-                key="visible_data_fields",
+            default_fields_tab, machine_fields_tab = st.tabs(
+                ["Default fields", "Machine"]
             )
-            selected_visible_controls = st.pills(
-                "Visible options",
-                VISIBLE_CONTROL_OPTIONS,
-                selection_mode="multi",
-                default=visible_controls,
-                key="visible_dashboard_controls",
-            )
-            if st.button("Save dashboard options", icon=":material/save:", width="stretch"):
-                save_permissions(
-                    {
-                        "visible_fields": list(selected_visible_fields),
-                        "visible_controls": list(selected_visible_controls),
-                    }
+            with default_fields_tab:
+                selected_visible_fields = st.pills(
+                    "Visible data fields",
+                    VISIBLE_FIELD_OPTIONS,
+                    selection_mode="multi",
+                    default=permissions["visible_fields"],
+                    key="visible_data_fields",
                 )
-                st.success("Dashboard options saved.")
+                selected_visible_controls = st.pills(
+                    "Visible options",
+                    VISIBLE_CONTROL_OPTIONS,
+                    selection_mode="multi",
+                    default=visible_controls,
+                    key="visible_dashboard_controls",
+                )
+                if st.button(
+                    "Save dashboard options",
+                    icon=":material/save:",
+                    width="stretch",
+                ):
+                    save_permissions(
+                        PERMISSIONS_PATH,
+                        {
+                            **permissions,
+                            "visible_fields": list(selected_visible_fields),
+                            "visible_controls": list(selected_visible_controls),
+                        },
+                    )
+                    st.success("Dashboard options saved.")
+                    st.rerun()
+
+            with machine_fields_tab:
+                visible_fields_machine_id = st.selectbox(
+                    "Machine",
+                    [machine.machine_id for machine in MACHINES],
+                    format_func=lambda machine_id: (
+                        f"{MACHINES_BY_ID[machine_id].machine_name} "
+                        f"({machine_id})"
+                    ),
+                    key="visible_fields_machine",
+                )
+                has_machine_field_override = (
+                    visible_fields_machine_id
+                    in permissions["machine_visible_fields"]
+                )
+                machine_visible_fields = visible_fields_for_machine(
+                    permissions,
+                    visible_fields_machine_id,
+                )
+                field_selection_key = "_".join(
+                    str(index)
+                    for index, field in enumerate(VISIBLE_FIELD_OPTIONS)
+                    if field in machine_visible_fields
+                ) or "none"
+                selected_machine_visible_fields = st.pills(
+                    "Visible data fields for this machine",
+                    VISIBLE_FIELD_OPTIONS,
+                    selection_mode="multi",
+                    default=machine_visible_fields,
+                    key=(
+                        f"machine_visible_fields_{visible_fields_machine_id}_"
+                        f"{'custom' if has_machine_field_override else 'inherited'}_"
+                        f"{field_selection_key}"
+                    ),
+                )
+                st.caption(
+                    "This machine currently inherits the default fields."
+                    if not has_machine_field_override
+                    else "These fields override the default for this machine."
+                )
+                if st.button(
+                    "Save machine fields",
+                    icon=":material/save:",
+                    width="stretch",
+                ):
+                    machine_field_overrides = dict(
+                        permissions["machine_visible_fields"]
+                    )
+                    machine_field_overrides[visible_fields_machine_id] = list(
+                        selected_machine_visible_fields
+                    )
+                    save_permissions(
+                        PERMISSIONS_PATH,
+                        {
+                            **permissions,
+                            "machine_visible_fields": machine_field_overrides,
+                        },
+                    )
+                    st.success("Machine visible fields saved.")
+                    st.rerun()
+                if has_machine_field_override and st.button(
+                    "Use default fields",
+                    icon=":material/restart_alt:",
+                    width="stretch",
+                ):
+                    machine_field_overrides = dict(
+                        permissions["machine_visible_fields"]
+                    )
+                    del machine_field_overrides[visible_fields_machine_id]
+                    save_permissions(
+                        PERMISSIONS_PATH,
+                        {
+                            **permissions,
+                            "machine_visible_fields": machine_field_overrides,
+                        },
+                    )
+                    st.success("Machine now uses the default visible fields.")
+                    st.rerun()
+
+            st.divider()
+            st.subheader("Summary KPI machines")
+            st.caption(
+                "These selections are combined with the dashboard filters. "
+                "Default: ring-frame machines for production and all machines "
+                "for efficiency."
+            )
+            selected_production_kpi_machines = st.multiselect(
+                "Machines included in Calculated production",
+                available_machine_ids,
+                default=production_kpi_machine_ids,
+                format_func=lambda machine_id: (
+                    f"{MACHINES_BY_ID[machine_id].machine_name} ({machine_id})"
+                ),
+                key=(
+                    "calculated_production_machine_ids_"
+                    f"{hash(tuple(sorted(production_kpi_machine_ids)))}"
+                ),
+            )
+            selected_efficiency_kpi_machines = st.multiselect(
+                "Machines included in Average efficiency",
+                available_machine_ids,
+                default=efficiency_kpi_machine_ids,
+                format_func=lambda machine_id: (
+                    f"{MACHINES_BY_ID[machine_id].machine_name} ({machine_id})"
+                ),
+                key=(
+                    "average_efficiency_machine_ids_"
+                    f"{hash(tuple(sorted(efficiency_kpi_machine_ids)))}"
+                ),
+            )
+            if st.button(
+                "Save KPI machine selections",
+                icon=":material/save:",
+                width="stretch",
+            ):
+                kpi_machine_overrides = dict(permissions["kpi_machine_ids"])
+                kpi_machine_overrides["calculated_production"] = list(
+                    selected_production_kpi_machines
+                )
+                kpi_machine_overrides["average_efficiency"] = list(
+                    selected_efficiency_kpi_machines
+                )
+                save_permissions(
+                    PERMISSIONS_PATH,
+                    {
+                        **permissions,
+                        "kpi_machine_ids": kpi_machine_overrides,
+                    },
+                )
+                st.success("Summary KPI machine selections saved.")
+                st.rerun()
+            if permissions["kpi_machine_ids"] and st.button(
+                "Restore default KPI machine groups",
+                icon=":material/restart_alt:",
+                width="stretch",
+            ):
+                save_permissions(
+                    PERMISSIONS_PATH,
+                    {
+                        **permissions,
+                        "kpi_machine_ids": {},
+                    },
+                )
+                st.success("Default KPI machine groups restored.")
                 st.rerun()
 
             st.divider()
@@ -317,6 +440,37 @@ with st.sidebar:
                     st.success(
                         f"{correction_machine.machine_name} updated to "
                         f"{float(new_correction_factor):.2f}."
+                    )
+                    st.rerun()
+
+            st.divider()
+            st.subheader("Per-machine production formula")
+            st.caption(
+                "Use rpm, run_hours, and correction_factor with arithmetic "
+                "operators and parentheses."
+            )
+            production_formula = st.text_area(
+                "Formula",
+                value=correction_machine.production_formula,
+                key=f"production_formula_{correction_machine.machine_id}",
+            )
+            if st.button(
+                "Save production formula",
+                icon=":material/save:",
+                width="stretch",
+            ):
+                try:
+                    update_machine_production_formula(
+                        MACHINE_MASTER_PATH,
+                        correction_machine.machine_id,
+                        production_formula,
+                    )
+                except (OSError, ValueError) as exc:
+                    st.error(str(exc))
+                else:
+                    st.success(
+                        f"Production formula updated for "
+                        f"{correction_machine.machine_name}."
                     )
                     st.rerun()
 
@@ -420,6 +574,9 @@ def render_live_dashboard(
     should_auto_log: bool,
     auto_log_interval_seconds: int,
     visible_fields: list[str],
+    machine_visible_fields: dict[str, list[str]],
+    production_kpi_machine_ids: list[str],
+    efficiency_kpi_machine_ids: list[str],
     visible_controls: list[str],
 ) -> None:
     sample_time = datetime.now().astimezone()
@@ -447,10 +604,6 @@ def render_live_dashboard(
     ]
 
     with st.container(horizontal=True, vertical_alignment="center"):
-        st.caption(
-            f"Dashboard refreshed at {sample_time.strftime('%Y-%m-%d %H:%M:%S %Z')} "
-            f"· refreshes every {REFRESH_SECONDS} seconds"
-        )
         record_now = (
             st.button(
                 "Record current snapshot",
@@ -531,36 +684,34 @@ def render_live_dashboard(
             st.metric("Stopped / off line", stopped_count, border=True)
             st.metric("Electrical / mechanical faults", fault_count, border=True)
 
-    ring_frame_readings = [
-        reading
-        for reading in filtered_readings
-        if MACHINES_BY_ID[str(reading["Machine ID"])].section
-        in {"Ring", "Ring Multi"}
-    ]
+    production_kpi_machine_id_set = set(production_kpi_machine_ids)
+    efficiency_kpi_machine_id_set = set(efficiency_kpi_machine_ids)
     production_values = [
         float(reading["Production kg"])
-        for reading in ring_frame_readings
+        for reading in filtered_readings
+        if str(reading["Machine ID"]) in production_kpi_machine_id_set
         if isinstance(reading["Production kg"], (int, float))
     ]
     efficiency_values = [
         float(reading["Efficiency %"])
         for reading in filtered_readings
+        if str(reading["Machine ID"]) in efficiency_kpi_machine_id_set
         if isinstance(reading["Efficiency %"], (int, float))
     ]
-    if production_values or efficiency_values:
-        with st.container(horizontal=True):
-            if production_values:
-                st.metric(
-                    "Calculated production",
-                    f"{sum(production_values):,.2f} kg",
-                    border=True,
-                )
-            if efficiency_values:
-                st.metric(
-                    "Average efficiency",
-                    f"{sum(efficiency_values) / len(efficiency_values):.2f}%",
-                    border=True,
-                )
+    with st.container(horizontal=True):
+        st.metric(
+            "Calculated production",
+            f"{sum(production_values):,.2f} kg" if production_values else "—",
+            border=True,
+        )
+        st.metric(
+            "Average efficiency",
+            (
+                f"{sum(efficiency_values) / len(efficiency_values):.2f}%"
+                if efficiency_values else "—"
+            ),
+            border=True,
+        )
 
     grouped_readings: dict[str, dict[str, list[dict[str, object]]]] = {}
     for reading in filtered_readings:
@@ -692,10 +843,14 @@ def render_live_dashboard(
                         ]
                         if machine.has_rpm_speed:
                             metric_items.insert(0, ("RPM/Speed", "RPM/Speed", 0))
+                        machine_fields = machine_visible_fields.get(
+                            machine.machine_id,
+                            visible_fields,
+                        )
                         metric_items = [
                             item
                             for item in metric_items
-                            if item[0] in visible_fields
+                            if item[0] in machine_fields
                         ]
 
                         for start in range(0, len(metric_items), 3):
@@ -758,5 +913,8 @@ render_live_dashboard(
     auto_log_enabled,
     interval_seconds,
     permissions["visible_fields"],
+    permissions["machine_visible_fields"],
+    production_kpi_machine_ids,
+    efficiency_kpi_machine_ids,
     visible_controls,
 )

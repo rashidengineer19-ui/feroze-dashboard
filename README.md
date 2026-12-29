@@ -1,4 +1,4 @@
-# FEROZE 1888 Mills Spinning Unit Hub
+# FEROZE 1888 Mills DIGITAL SPINNING
 
 ## Login
 
@@ -29,11 +29,28 @@ the supplied workbook, including the workbook's per-machine RPM/Speed field.
 
 The machine roster now includes a `correction_factor` column. Set each machine's
 approved factor in this column; the initial value is `1.0`. The dashboard
-calculates:
+uses the default per-machine production formula:
 
-- Production (kg) = RPM/Speed × Run Hours × correction factor
+- Production (kg) = `rpm * run_hours * correction_factor`
+
+After unlocking Administration with the admin password, choose a machine and
+save its production formula. Formulas are stored in the machine roster and
+support the variables `rpm`, `run_hours`, and `correction_factor`, numeric
+constants, parentheses, and the arithmetic operators `+`, `-`, `*`, `/`, `//`,
+`%`, and `**`. The same formula is used for demo and ESP32 readings.
+
+In Administration, use the **Machine** tab under visible data fields to set
+machine-specific fields. Machines inherit the default field selection until
+you save an override; **Use default fields** removes that override.
+
+The **Summary KPI machines** controls let an admin choose separate machine
+sets for Calculated production and Average efficiency. By default, production
+includes Ring and Ring Multi machines, while efficiency includes all machines.
+KPI selections are still limited by the active dashboard filters.
+
 - Efficiency (%) = Run Hours ÷ 8 × 100 (capped at 100%)
-- The dashboard's "Calculated production" KPI totals ring-frame machines only.
+- The "Calculated production" KPI defaults to Ring and Ring Multi machines;
+  admins can select a different machine set.
 
 ## Demo readings and logs
 
